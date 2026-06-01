@@ -1,0 +1,13 @@
+node_modules
+.git
+.playwright-mcp
+coze_video_workflow_local/output
+coze_video_workflow_local/uploads
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.log
+.env
+coze_video_workflow_local/.env

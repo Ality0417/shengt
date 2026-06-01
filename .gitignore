@@ -1,0 +1,13 @@
+node_modules/
+.playwright-mcp/
+.env
+coze_video_workflow_local/.env
+coze_video_workflow_local/output/
+coze_video_workflow_local/uploads/
+*.log
+
+# Local screenshots/test artifacts
+coze-video-platform.png
+captcha-page.png
+login-page.png
+login-inspect.png

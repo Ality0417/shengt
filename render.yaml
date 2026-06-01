@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: coze-video-workflow
+    env: docker
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DRY_RUN
+        value: "true"
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: deepseek-chat
+      - key: IMAGE_API_URL
+        sync: false
+      - key: IMAGE_API_KEY
+        sync: false
+      - key: VIDEO_API_URL
+        sync: false
+      - key: VIDEO_API_KEY
+        sync: false

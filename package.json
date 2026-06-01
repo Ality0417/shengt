@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "start": "node ./coze_video_workflow_local/server.js",
+    "demo:donghua": "node ./demo_donghua_local/run.js",
+    "workflow:video": "node ./coze_video_workflow_local/run.js",
+    "workflow:app": "node ./coze_video_workflow_local/server.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.59.1"
+  }
+}

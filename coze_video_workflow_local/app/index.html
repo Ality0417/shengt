@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>&#35270;&#39057;&#24037;&#20316;&#27969;&#25511;&#21046;&#21488;</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23176b87'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/styles.css?v=20260601-action-shots">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">V</span>
+          <div>
+            <h1>&#35270;&#39057;&#24037;&#20316;&#27969;</h1>
+            <p id="modeLabel">DRY RUN</p>
+          </div>
+        </div>
+
+        <form id="workflowForm" class="form">
+          <div class="upload" id="dropZone">
+            <span class="upload-icon">+</span>
+            <span id="uploadText">&#25226;&#22270;&#29255;&#25302;&#21040;&#36825;&#37324;&#65292;&#25110;&#28857;&#20987;&#19979;&#26041;&#25353;&#38062;&#36873;&#25321;</span>
+          </div>
+          <button id="selectImageButton" class="secondary" type="button">&#36873;&#25321;&#26412;&#22320;&#22270;&#29255;</button>
+          <input id="imageInput" class="file-picker" name="image" type="file" accept="image/*">
+
+          <label>
+            <span>&#22270;&#29255;&#38142;&#25509;&#65288;&#21487;&#36873;&#65289;</span>
+            <input id="imageUrlInput" name="imageUrl" type="url" placeholder="https://example.com/image.png">
+          </label>
+
+          <div class="preview-frame">
+            <img id="previewImage" alt="">
+            <span id="previewEmpty">&#22270;&#29255;&#39044;&#35272;</span>
+          </div>
+
+          <label>
+            <span>&#35270;&#39057;&#38656;&#27714;</span>
+            <textarea name="request" rows="5" required placeholder="&#26681;&#25454;&#36825;&#20010;&#21160;&#28459;&#35282;&#33394;&#29983;&#25104;&#24069;&#27668;&#30340;&#27861;&#30456;&#22825;&#22320;&#35270;&#39057;"></textarea>
+          </label>
+
+          <div class="grid two">
+            <label>
+              <span>&#20998;&#38236;</span>
+              <input name="shots" type="number" min="1" max="12" value="4">
+            </label>
+            <label>
+              <span>&#31186;&#25968;</span>
+              <input name="duration" type="number" min="3" max="120" value="10">
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              <span>&#30011;&#24133;</span>
+              <select name="aspect">
+                <option value="16:9">16:9</option>
+                <option value="9:16">9:16</option>
+                <option value="1:1">1:1</option>
+              </select>
+            </label>
+            <label>
+              <span>&#24179;&#21488;</span>
+              <select name="platform">
+                <option value="douyin">&#25238;&#38899;</option>
+                <option value="xiaohongshu">&#23567;&#32418;&#20070;</option>
+                <option value="kuaishou">&#24555;&#25163;</option>
+                <option value="bilibili">B &#31449;</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>&#21463;&#20247;</span>
+            <input name="audience" type="text" placeholder="&#24180;&#36731;&#25968;&#30721;&#29992;&#25143;">
+          </label>
+
+          <button id="submitButton" class="primary" type="submit">
+            <span class="play">&#9654;</span>
+            <span>&#29983;&#25104;&#24037;&#20316;&#27969;</span>
+          </button>
+        </form>
+      </aside>
+
+      <section class="workspace">
+        <div class="toolbar">
+          <div>
+            <h2 id="resultTitle">&#31561;&#24453;&#29983;&#25104;</h2>
+            <p id="resultMeta">&#19978;&#20256;&#22270;&#29255;&#24182;&#25552;&#20132;&#38656;&#27714;</p>
+          </div>
+          <div class="status" id="statusPill">Idle</div>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="shots" type="button">&#20998;&#38236;</button>
+          <button class="tab" data-tab="images" type="button">&#22270;&#29255;&#20219;&#21153;</button>
+          <button class="tab" data-tab="videos" type="button">&#35270;&#39057;&#20219;&#21153;</button>
+          <button class="tab" data-tab="coze" type="button">Coze &#33410;&#28857;</button>
+          <button class="tab" data-tab="raw" type="button">&#32467;&#26524;</button>
+        </div>
+
+        <div id="errorBox" class="error hidden"></div>
+        <div id="emptyState" class="empty">
+          <strong>&#26412;&#22320;&#24037;&#20316;&#27969;&#25511;&#21046;&#21488;&#24050;&#23601;&#32490;</strong>
+          <span>&#24403;&#21069;&#40664;&#35748;&#29983;&#25104; 10 &#31186;&#35270;&#39057;&#26041;&#26696;&#12290;DRY RUN &#27169;&#24335;&#19979;&#21482;&#29983;&#25104;&#20998;&#38236;&#12289;&#25552;&#31034;&#35789;&#21644;&#20219;&#21153;&#28165;&#21333;&#12290;</span>
+        </div>
+
+        <div id="panels" class="panels hidden">
+          <section class="panel active" data-panel="shots">
+            <div id="shotList" class="shot-list"></div>
+          </section>
+          <section class="panel" data-panel="images">
+            <div id="imageTaskList" class="task-list"></div>
+          </section>
+          <section class="panel" data-panel="videos">
+            <div id="videoTaskList" class="task-list"></div>
+          </section>
+          <section class="panel" data-panel="coze">
+            <pre id="cozeMap"></pre>
+          </section>
+          <section class="panel" data-panel="raw">
+            <pre id="rawResult"></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js?v=20260601-action-shots"></script>
+  </body>
+</html>
